@@ -3,6 +3,9 @@ Description=Gitea Database Service
 
 [Container]
 Image=docker.io/library/postgres:15-alpine
+
+# Minimize SSD writes; change to 'warning' for debugging
+Exec=-c log_min_messages=error
 ContainerName=gitea_db
 EnvironmentFile=%h/Gitea/gitea.env
 Volume=gitea_db_data:/var/lib/postgresql/data
