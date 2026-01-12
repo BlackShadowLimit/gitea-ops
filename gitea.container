@@ -1,0 +1,18 @@
+[Unit]
+Description=Gitea Application Service
+After=gitea-db.service
+
+[Container]
+Image=docker.io/gitea/gitea:latest
+ContainerName=gitea
+EnvironmentFile=%h/Gitea/gitea.env
+PublishPort=127.0.0.1:3000:3000
+PublishPort=2222:22
+Volume=gitea_data:/data
+Network=gitea.network
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target
